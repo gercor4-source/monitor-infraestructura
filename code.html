@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CityWorks Monitor - Infrastructure Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "background": "#f6fafe",
+                        "primary-fixed": "#d5e3ff",
+                        "on-surface": "#171c1f",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-surface-variant": "#43474f",
+                        "tertiary-container": "#003751",
+                        "tertiary": "#002133",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#003366",
+                        "inverse-on-surface": "#edf1f5",
+                        "on-primary": "#ffffff",
+                        "primary": "#001e40",
+                        "inverse-primary": "#a7c8ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "secondary-container": "#d5e3fc",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-primary-container": "#799dd6",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-tertiary-container": "#0fa5e9",
+                        "surface-container-highest": "#dfe3e7",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "surface-container-high": "#e4e9ed",
+                        "on-primary-fixed": "#001b3c",
+                        "outline-variant": "#c3c6d1",
+                        "surface-variant": "#dfe3e7",
+                        "secondary": "#515f74",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2c3134",
+                        "tertiary-fixed": "#c9e6ff",
+                        "on-secondary-container": "#57657a",
+                        "surface-tint": "#3a5f94",
+                        "surface-dim": "#d6dade",
+                        "surface-container-low": "#f0f4f8",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f6fafe",
+                        "error": "#ba1a1a",
+                        "surface": "#f6fafe",
+                        "surface-container": "#eaeef2",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "outline": "#737780",
+                        "on-error-container": "#93000a",
+                        "on-background": "#171c1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Public Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #001e40 0%, #003366 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface overflow-hidden">
+<!-- Interactive Map Background -->
+<div class="fixed inset-0 z-0 bg-surface-dim">
+<img class="w-full h-full object-cover opacity-60" data-alt="Detailed top-down satellite view of a modern metropolitan city with clean grey asphalt roads and green park areas" data-location="Metropolitan City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzve-VYL1WTQy8PYDjN19EOlv9WH2xohVeKz_1I65RHikOX5jkaFpzVHlCvvEW2gOUlW8Nh9Nt0PGpUqiq8VevCTzf3WUtV0xOHp6_-zp1vNRbIxO9ke5Q8GtTvTD-TW0AnhQlt0LtkVnzunFVmHUYhK3A3IVqDWJ7q4vLbSGMKV9ZStBpjOP0jSAJae4FjEZ--3fPUxIUb5YdOnYr4O3IrOZaXQUynANnrfbGBPSVGkt63mMYD4bDe5CR3Wi1wkiomgMK57z7ITMf"/>
+<!-- Mock Map Elements (Asymmetric Layout) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none">
+<svg class="w-full h-full opacity-40" viewbox="0 0 1000 1000">
+<path d="M200,200 L400,300 L600,250 L800,450" fill="none" stroke="#003366" stroke-dasharray="8,8" stroke-width="4"></path>
+<circle cx="400" cy="300" fill="#ba1a1a" r="8"></circle>
+<circle cx="800" cy="450" fill="#003366" r="6"></circle>
+</svg>
+</div>
+</div>
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="w-[300px] h-full fixed left-0 top-0 bg-slate-100 dark:bg-slate-800 flex flex-col py-8 px-6 z-50">
+<div class="mb-10">
+<div class="text-lg font-bold text-blue-950 dark:text-white uppercase tracking-tighter mb-1">Monitor de Infraestructura</div>
+<div class="text-xs font-['Public_Sans'] font-bold tracking-tight text-blue-900 dark:text-blue-100 opacity-70">Sector Regional A</div>
+</div>
+<button class="primary-gradient text-white font-medium py-3 px-4 rounded-lg mb-8 flex items-center justify-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-sm">upload_file</span>
+<span>Subir KML</span>
+</button>
+<nav class="flex-1 space-y-2">
+<!-- Layers Tab (Active) -->
+<a class="text-blue-900 dark:text-blue-400 font-semibold flex items-center gap-3 p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="text-sm">Capas</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-3 p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="text-sm">Activos</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-3 p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="notification_important">notification_important</span>
+<span class="text-sm">Alertas</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-3 p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm">Configuración</span>
+</a>
+<!-- Sub-section: Active Map Layers (Architectural Ledger Aesthetic) -->
+<div class="mt-10 pt-6">
+<div class="font-headline font-extrabold text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-4 px-3">Capas Activas</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-on-tertiary-container"></div>
+<span class="text-sm font-medium">Red Subterránea</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">visibility</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-lowest rounded-lg opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-sm font-medium">Líneas de Falla</span>
+</div>
+<span class="material-symbols-outlined text-sm text-outline">visibility_off</span>
+</div>
+</div>
+</div>
+</nav>
+<div class="pt-8 space-y-2 border-t border-slate-200 dark:border-slate-700 mt-auto">
+<a class="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-3 p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm">Ayuda</span>
+</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium flex items-center gap-3 p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 left-0 flex justify-between items-center pl-[324px] pr-8 py-6 z-40">
+<div class="flex items-center gap-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="bg-surface-container-low border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 pl-10 pr-4 w-64 rounded-t-lg transition-all" placeholder="Buscar coordenadas..." type="text"/>
+</div>
+<nav class="flex items-center gap-6 font-['Inter'] font-medium text-sm">
+<a class="text-blue-900 dark:text-blue-300 border-b-2 border-blue-900 dark:border-blue-300 pb-1 flex items-center gap-2" href="#"><span class="material-symbols-outlined text-lg">edit_location</span> Dibujar Punto</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-200 transition-all flex items-center gap-2" href="#"><span class="material-symbols-outlined text-lg">polyline</span> Dibujar Ruta</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-200 transition-all flex items-center gap-2" href="#"><span class="material-symbols-outlined text-lg">straighten</span> Medir</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-200 transition-all flex items-center gap-2" href="#"><span class="material-symbols-outlined text-lg">query_stats</span> Analizar</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-secondary-container bg-secondary-container px-5 py-2 text-sm font-semibold rounded-lg hover:opacity-90 transition-all">Exportar</button>
+<button class="primary-gradient text-on-primary px-5 py-2 text-sm font-semibold rounded-lg hover:opacity-90 transition-all shadow-md">Guardar Cambios</button>
+<div class="w-10 h-10 rounded-full overflow-hidden ml-4 border-2 border-white shadow-sm">
+<img alt="Editor Avatar" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a male urban planner with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBluFIlaRlVZ6xFdRRjo4_Gkq0WBgDRMpbpVOCF8Q2hiXnX7K1-q7rz9TqW_y6hw5Zc5vNd0LDiXjPOOd8zpWXGTRFpyM0r7qkw8Jci6jCrzTxKU5xBbxidGdCwmmUIh-hVSCYfsK0RqFXCWM_v5kav9S2tABdcJWqfg6G9ST2FVLLhTDdNyqolyfFjNGBFz8q06UzE_-TgAZYHfnl2ZwYfDxHFsSDeOY58FBGQnjjfGUKsRggX5ZzE_Qav8KvNOfg1nbGOwJNZ2cxR"/>
+</div>
+</div>
+</header>
+<!-- Map Tool Overlay (Glassmorphism) -->
+<div class="fixed bottom-10 left-[332px] flex flex-col gap-2 z-30">
+<div class="glass-panel p-2 rounded-xl flex flex-col gap-2 shadow-2xl">
+<button class="p-3 hover:bg-surface-container-high rounded-lg text-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-px bg-outline-variant opacity-20 mx-2"></div>
+<button class="p-3 hover:bg-surface-container-high rounded-lg text-primary transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="glass-panel p-3 rounded-xl shadow-2xl text-primary hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Attributes Floating Panel (Asymmetric Right) -->
+<div class="fixed top-24 right-8 w-80 glass-panel p-6 rounded-2xl shadow-2xl border border-white/20 z-40">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-extrabold text-sm tracking-tight text-primary uppercase">Atributos del Elemento</h3>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-error transition-colors">close</span>
+</div>
+<div class="space-y-6">
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Nombre del Proyecto</label>
+<input class="w-full bg-surface-container-low border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm font-medium py-2 rounded-t-lg" type="text" value="Main Trunk Expansion"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Estado</label>
+<div class="flex items-center gap-2 mt-2">
+<div class="px-3 py-1 bg-on-tertiary-container/10 text-on-tertiary-container rounded-full text-[10px] font-bold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span> PLANIFICACIÓN</div>
+<span class="material-symbols-outlined text-sm text-outline">expand_more</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Descripción</label>
+<textarea class="w-full bg-surface-container-low border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2 rounded-t-lg h-24 resize-none">Propuesta de trazado de tubería de hierro dúctil de 400 mm para la expansión de la fase 2.</textarea>
+</div>
+<div class="pt-4 border-t border-outline-variant/20 flex gap-3">
+<button class="flex-1 py-2 text-xs font-bold text-on-surface-variant bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors">Descartar</button>
+<button class="flex-1 py-2 text-xs font-bold text-white primary-gradient rounded-lg shadow-sm">Aplicar</button>
+</div>
+</div>
+</div>
+<!-- Data Narrative Footer Moment -->
+<div class="fixed bottom-8 right-8 z-30">
+<div class="bg-primary px-4 py-2 rounded-full flex items-center gap-4 text-white shadow-xl">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Estado del Sistema</span>
+<span class="text-xs font-medium">Sincronizado</span>
+</div>
+<div class="w-px h-3 bg-white/20"></div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold uppercase tracking-widest opacity-60">Lat/Long</span>
+<span class="text-xs font-mono">40.7128° N, 74.0060° W</span>
+</div>
+</div>
+</div>
+</body></html>
